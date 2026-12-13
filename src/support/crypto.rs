@@ -1,4 +1,4 @@
-use aes_gcm::aead::{Aead, KeyInit, OsRng, rand_core::RngCore};
+use aes_gcm::aead::{Aead, Generate, KeyInit};
 use aes_gcm::{Aes256Gcm, Nonce};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -66,13 +66,15 @@ impl DataCipher {
             return plaintext.to_string();
         }
         let cipher = Aes256Gcm::new_from_slice(key_bytes).expect("32-byte key");
-        let mut nonce_bytes = [0u8; NONCE_LEN];
-        OsRng.fill_bytes(&mut nonce_bytes);
-        let nonce = Nonce::from_slice(&nonce_bytes);
-        match cipher.encrypt(nonce, plaintext.as_bytes()) {
+        // `Generate` is the aes-gcm 0.11 replacement for the `OsRng` +
+        // `fill_bytes` pair: `OsRng` left `aead::rand_core` when the AEAD
+        // crates moved to hybrid-array, and `Array::generate()` reads the
+        // system RNG directly (feature `getrandom`, on by default).
+        let nonce = Nonce::<aes_gcm::aes::cipher::consts::U12>::generate();
+        match cipher.encrypt(&nonce, plaintext.as_bytes()) {
             Ok(ct) => {
                 let mut combined = Vec::with_capacity(NONCE_LEN + ct.len());
-                combined.extend_from_slice(&nonce_bytes);
+                combined.extend_from_slice(nonce.as_slice());
                 combined.extend_from_slice(&ct);
                 format!("{ENC_PREFIX}{}", STANDARD.encode(combined))
             }
@@ -100,7 +102,13 @@ impl DataCipher {
         }
         let (nonce_bytes, ct) = raw.split_at(NONCE_LEN);
         let cipher = Aes256Gcm::new_from_slice(key_bytes).expect("32-byte key");
-        match cipher.decrypt(Nonce::from_slice(nonce_bytes), ct) {
+        // `Nonce::from_slice` is deprecated in aes-gcm 0.11 (hybrid-array):
+        // `TryFrom<&[u8]>` is the replacement and the length is already
+        // guaranteed by the `split_at(NONCE_LEN)` above.
+        let Ok(nonce) = Nonce::<aes_gcm::aes::cipher::consts::U12>::try_from(nonce_bytes) else {
+            return "[encrypted]".to_string();
+        };
+        match cipher.decrypt(&nonce, ct) {
             Ok(pt) => String::from_utf8(pt).unwrap_or_else(|_| "[encrypted]".to_string()),
             Err(err) => {
                 tracing::warn!(%err, "AES-256-GCM decryption failed");
