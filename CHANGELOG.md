@@ -1,3 +1,10 @@
+## Unreleased
+
+
+### Bug Fixes
+
+* **moderation:** harden analysis, enforcement, and capture pipeline
+
 ## [1.26.3](https://github.com/MythEclipse/GMW/compare/v1.26.2...v1.26.3) (2026-12-20)
 
 
