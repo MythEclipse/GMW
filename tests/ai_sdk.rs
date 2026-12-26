@@ -1,8 +1,8 @@
-use app::ai::chatbot::{ServerAssistant, send_message, tool_catalog, tool_definitions};
+use app::ai::chatbot::{ServerAssistant, tool_catalog, tool_definitions};
 use app::ai::client::{AiClient, TEXT_PROVIDER, VISION_PROVIDER};
 use app::config::gmw::GmwConfig;
 use app::support::crypto::DataCipher;
-use laravel::ai::{self, AnonymousAgent, Reply};
+use laravel::ai::{self, Agent, AnonymousAgent, Reply};
 use laravel::testing::prelude::*;
 use serde_json::json;
 
@@ -10,7 +10,6 @@ use serde_json::json;
 async fn chatbot_agent_runs_tools_through_the_ai_sdk(app: Application) {
     let cfg = (*app.resolve::<GmwConfig>().await).clone();
     let cipher = (*app.resolve::<DataCipher>().await).clone();
-    let client = AiClient::from_config(&cfg);
 
     let defs = tool_definitions();
     let names: Vec<&str> = defs
@@ -28,10 +27,16 @@ async fn chatbot_agent_runs_tools_through_the_ai_sdk(app: Application) {
         Reply::text("Ringkasan siap."),
     ]);
 
-    let reply = send_message(&client, &cipher, "sdk-user", "berapa total pesan?")
+    let response = ServerAssistant::new(cipher)
+        .prompt("berapa total pesan?")
+        .provider(TEXT_PROVIDER)
+        .model(cfg.ai_llm_model.as_str())
+        .max_steps(5)
+        .max_tokens(800)
+        .temperature(0.3)
         .await
         .unwrap();
-    assert_eq!(reply, "Ringkasan siap.");
+    assert_eq!(response.output, "Ringkasan siap.");
     fake.assert_tool_called::<ServerAssistant>("get_server_stats");
     fake.assert_prompted::<ServerAssistant>(|prompt| {
         prompt.text() == "berapa total pesan?"

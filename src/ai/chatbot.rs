@@ -12,6 +12,12 @@ pub struct ServerAssistant {
     cipher: DataCipher,
 }
 
+impl ServerAssistant {
+    pub fn new(cipher: DataCipher) -> Self {
+        Self { cipher }
+    }
+}
+
 #[ai::agent]
 impl Agent for ServerAssistant {
     fn instructions(&self) -> String {
@@ -206,7 +212,7 @@ pub async fn send_message(
         return Ok("AI_LLM_API_KEY belum dikonfigurasi.".to_string());
     }
 
-    let response = ServerAssistant { cipher: cipher.clone() }
+    let response = ServerAssistant::new(cipher.clone())
         .prompt(user_message)
         .provider(TEXT_PROVIDER)
         .model(ai.text_model())
