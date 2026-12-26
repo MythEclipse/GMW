@@ -1,3 +1,15 @@
+# [1.28.0](https://github.com/MythEclipse/GMW/compare/v1.27.1...v1.28.0) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ai:** make SDK agent test independent of AI_LLM_API_KEY ([057599f](https://github.com/MythEclipse/GMW/commit/057599fd54f92ee9bfe5ccf43578d62800e335e3))
+
+
+### Features
+
+* **ai:** upgrade to laravel-rust 0.5 and migrate agent to AI SDK ([19d500c](https://github.com/MythEclipse/GMW/commit/19d500c49fa229bae52979bf851ef1e36ee1ef75))
+
 ## [1.27.1](https://github.com/MythEclipse/GMW/compare/v1.27.0...v1.27.1) (2026-12-22)
 
 
