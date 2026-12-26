@@ -39,6 +39,10 @@
 ## Unreleased
 
 
+### Features
+
+* **ai:** upgrade to laravel-rust 0.5 and migrate agent, moderation, vision, and summary clients to the Laravel AI SDK
+
 ### Bug Fixes
 
 * **moderation:** harden analysis, enforcement, and capture pipeline
