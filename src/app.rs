@@ -30,6 +30,35 @@ pub fn configure() -> ApplicationBuilder {
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
+        .with_config(|config, _| {
+            let cfg = config
+                .section::<crate::config::gmw::GmwEnvSection>()
+                .config
+                .clone()
+                .expect("GmwEnvSection must load GmwConfig");
+
+            let mut ai = laravel::config::ai::Ai::default();
+            ai.add_provider(
+                crate::ai::client::TEXT_PROVIDER,
+                laravel::config::ai::OpenAiCompatible::new(cfg.ai_llm_base_url.trim_end_matches('/'))
+                    .api_key(cfg.ai_llm_api_key.clone().unwrap_or_default())
+                    .default_model(cfg.ai_llm_model.clone()),
+            );
+            let vision_base_url = cfg.ai_llm_vision_base_url.as_deref().unwrap_or(&cfg.ai_llm_base_url);
+            ai.add_provider(
+                crate::ai::client::VISION_PROVIDER,
+                laravel::config::ai::OpenAiCompatible::new(vision_base_url.trim_end_matches('/'))
+                    .api_key(
+                        cfg.ai_llm_vision_api_key
+                            .clone()
+                            .or_else(|| cfg.ai_llm_api_key.clone())
+                            .unwrap_or_default(),
+                    )
+                    .default_model(cfg.ai_llm_vision_model.clone()),
+            );
+            ai.default = crate::ai::client::TEXT_PROVIDER.into();
+            config.set(ai);
+        })
         .with_services(|services| {
             let gmw_cfg = services
                 .config()
