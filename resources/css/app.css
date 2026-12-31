@@ -19,37 +19,37 @@
     color-scheme: dark;
 
     /* Surface scale (dark) */
-    --ground: oklch(0.100 0.008 82);
-    --surface: oklch(0.140 0.008 82);
-    --card: oklch(0.160 0.008 82);
-    --elevated: oklch(0.210 0.008 82);
-    --inverted: oklch(0.940 0.008 82);
-    --on-inverted: oklch(0.100 0.008 82);
+    --ground: oklch(0.1 0.008 82);
+    --surface: oklch(0.14 0.008 82);
+    --card: oklch(0.16 0.008 82);
+    --elevated: oklch(0.21 0.008 82);
+    --inverted: oklch(0.94 0.008 82);
+    --on-inverted: oklch(0.1 0.008 82);
 
     /* Ink hierarchy (dark) */
-    --ink: oklch(0.940 0.008 82);
-    --ink-secondary: oklch(0.720 0.008 82);
-    --ink-muted: oklch(0.630 0.008 82);
-    --ink-faint: oklch(0.400 0.008 82);
+    --ink: oklch(0.94 0.008 82);
+    --ink-secondary: oklch(0.72 0.008 82);
+    --ink-muted: oklch(0.63 0.008 82);
+    --ink-faint: oklch(0.4 0.008 82);
 
     /* Accent (one earned hue, fill only) */
-    --accent-fill: oklch(0.720 0.160 50);
-    --on-accent: oklch(0.090 0.010 50);
-    --accent-signal: oklch(0.800 0.140 50);
+    --accent-fill: oklch(0.72 0.16 50);
+    --on-accent: oklch(0.09 0.01 50);
+    --accent-signal: oklch(0.8 0.14 50);
 
     /* Borders / dividers */
     --line: oklch(1 0 0 / 0.12);
-    --line-strong: oklch(1 0 0 / 0.40);
+    --line-strong: oklch(1 0 0 / 0.4);
 
     /* Status triads — fg (text on ground) and bg-solid (10px dot / 2px edge) */
-    --ok-fg: oklch(0.880 0.110 140);
-    --ok-bg-solid: oklch(0.720 0.110 140);
-    --warn-fg: oklch(0.900 0.130 55);
-    --warn-bg-solid: oklch(0.720 0.130 55);
-    --danger-fg: oklch(0.880 0.140 345);
-    --danger-bg-solid: oklch(0.720 0.140 345);
-    --info-fg: oklch(0.860 0.100 250);
-    --info-bg-solid: oklch(0.720 0.100 250);
+    --ok-fg: oklch(0.88 0.11 140);
+    --ok-bg-solid: oklch(0.72 0.11 140);
+    --warn-fg: oklch(0.9 0.13 55);
+    --warn-bg-solid: oklch(0.72 0.13 55);
+    --danger-fg: oklch(0.88 0.14 345);
+    --danger-bg-solid: oklch(0.72 0.14 345);
+    --info-fg: oklch(0.86 0.1 250);
+    --info-bg-solid: oklch(0.72 0.1 250);
 
     /* Typography scale (clamp-based) */
     --text-poster: clamp(4.5rem, 2rem + 12vw, 11rem);
@@ -85,37 +85,37 @@
     color-scheme: light;
 
     /* Surface scale (light) */
-    --ground: oklch(0.960 0.008 82);
-    --surface: oklch(0.990 0.004 82);
-    --card: oklch(1.000 0 0);
-    --elevated: oklch(1.000 0 0);
-    --inverted: oklch(0.130 0.008 82);
-    --on-inverted: oklch(0.940 0.008 82);
+    --ground: oklch(0.96 0.008 82);
+    --surface: oklch(0.99 0.004 82);
+    --card: oklch(1 0 0);
+    --elevated: oklch(1 0 0);
+    --inverted: oklch(0.13 0.008 82);
+    --on-inverted: oklch(0.94 0.008 82);
 
     /* Ink hierarchy (light) */
-    --ink: oklch(0.160 0.008 82);
-    --ink-secondary: oklch(0.260 0.008 82);
-    --ink-muted: oklch(0.280 0.008 82);
-    --ink-faint: oklch(0.620 0.008 82);
+    --ink: oklch(0.16 0.008 82);
+    --ink-secondary: oklch(0.26 0.008 82);
+    --ink-muted: oklch(0.28 0.008 82);
+    --ink-faint: oklch(0.62 0.008 82);
 
     /* Accent (light) */
-    --accent-fill: oklch(0.620 0.150 50);
-    --on-accent: oklch(0.030 0.010 50);
-    --accent-signal: oklch(0.280 0.140 50);
+    --accent-fill: oklch(0.62 0.15 50);
+    --on-accent: oklch(0.03 0.01 50);
+    --accent-signal: oklch(0.28 0.14 50);
 
     /* Borders / dividers (light) */
-    --line: oklch(0 0 0 / 0.10);
+    --line: oklch(0 0 0 / 0.1);
     --line-strong: oklch(0 0 0 / 0.45);
 
     /* Status triads (light) */
-    --ok-fg: oklch(0.140 0.070 140);
-    --ok-bg-solid: oklch(0.260 0.110 140);
-    --warn-fg: oklch(0.140 0.070 55);
-    --warn-bg-solid: oklch(0.260 0.130 55);
-    --danger-fg: oklch(0.140 0.070 345);
-    --danger-bg-solid: oklch(0.260 0.140 345);
-    --info-fg: oklch(0.140 0.070 250);
-    --info-bg-solid: oklch(0.260 0.100 250);
+    --ok-fg: oklch(0.14 0.07 140);
+    --ok-bg-solid: oklch(0.26 0.11 140);
+    --warn-fg: oklch(0.14 0.07 55);
+    --warn-bg-solid: oklch(0.26 0.13 55);
+    --danger-fg: oklch(0.14 0.07 345);
+    --danger-bg-solid: oklch(0.26 0.14 345);
+    --info-fg: oklch(0.14 0.07 250);
+    --info-bg-solid: oklch(0.26 0.1 250);
 
     /* Focus ring (light) */
     --focus-ring: 2px solid var(--ink);

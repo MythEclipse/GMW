@@ -40,7 +40,11 @@ export function LocaleForm({ locale, csrfToken = '', currentUrl }: LocaleFormPro
             <button type="submit" className="locale-submit" disabled={form.processing} aria-label={t('language.apply')}>
                 {t('language.apply')}
             </button>
-            {form.errors.locale && <span className="locale-error" role="alert">{form.errors.locale}</span>}
+            {form.errors.locale && (
+                <span className="locale-error" role="alert">
+                    {form.errors.locale}
+                </span>
+            )}
             <input type="hidden" name="_token" value={csrfToken} />
             <input type="hidden" name="redirect" value={currentUrl ?? ''} />
         </form>
@@ -60,11 +64,31 @@ export function ThemeSwitch({ className }: { className?: string } = {}) {
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
         >
             {theme === 'dark' ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
                     <circle cx="12" cy="12" r="5" />
                 </svg>
             ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
             )}
@@ -114,7 +138,15 @@ export function SiftTabs({
 }
 
 /** SiftSearch: search input with URL-synced query. */
-export function SiftSearch({ value, onChange, placeholder }: { value: string; onChange: (q: string) => void; placeholder?: string }) {
+export function SiftSearch({
+    value,
+    onChange,
+    placeholder,
+}: {
+    value: string;
+    onChange: (q: string) => void;
+    placeholder?: string;
+}) {
     return (
         <div className="sift-search">
             <input

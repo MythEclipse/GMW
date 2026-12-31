@@ -5,7 +5,12 @@ interface IconBaseProps extends Omit<SVGProps<SVGSVGElement>, 'size'> {
 }
 
 /** Icon wrapper: aria-hidden by default; parent passes aria-label for icon-only controls. */
-export function Icon({ children, ariaLabel, className, ...props }: { children: React.ReactNode; ariaLabel?: string; className?: string } & IconBaseProps) {
+export function Icon({
+    children,
+    ariaLabel,
+    className,
+    ...props
+}: { children: React.ReactNode; ariaLabel?: string; className?: string } & IconBaseProps) {
     return (
         <svg
             className={`icon ${className ?? ''}`}

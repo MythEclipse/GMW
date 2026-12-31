@@ -70,9 +70,24 @@ export function Masthead({ activePath }: MastheadProps) {
                 <div className="masthead-right">
                     <ThemeSwitch />
                     <LocaleForm locale={locale} />
-                    <button type="button" className="icon-button conduit-trigger" aria-label={t('assistant.trigger')} aria-controls="gmw-conduit">
+                    <button
+                        type="button"
+                        className="icon-button conduit-trigger"
+                        aria-label={t('assistant.trigger')}
+                        aria-controls="gmw-conduit"
+                    >
                         <span className="visually-hidden">{t('assistant.trigger')}</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.25"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
                             <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2z" />
                             <path d="m9 12 2 2 4-4" />
                         </svg>

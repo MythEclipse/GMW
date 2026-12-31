@@ -60,10 +60,7 @@ export function MarginNav({ activePath }: MarginNavProps) {
             <div className="folio-micro-status">
                 <h3 className="folio-subheading">Pipeline</h3>
                 <div className="folio-status-row">
-                    <span
-                        className={`folio-status-dot ${pipeline.tone}`}
-                        aria-hidden="true"
-                    />
+                    <span className={`folio-status-dot ${pipeline.tone}`} aria-hidden="true" />
                     <span className="folio-status-label">{pipeline.label}</span>
                 </div>
             </div>

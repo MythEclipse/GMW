@@ -2,7 +2,12 @@ import type { SVGProps } from 'react';
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, 'size'> & { size?: number };
 
-export default function Chevron({ size = 24, strokeWidth = 1.25, direction = 'right', ...props }: IconProps & { strokeWidth?: number; direction?: 'up' | 'down' | 'left' | 'right' }) {
+export default function Chevron({
+    size = 24,
+    strokeWidth = 1.25,
+    direction = 'right',
+    ...props
+}: IconProps & { strokeWidth?: number; direction?: 'up' | 'down' | 'left' | 'right' }) {
     const rotation = { up: -90, down: 90, left: 180, right: 0 }[direction];
     return (
         <svg

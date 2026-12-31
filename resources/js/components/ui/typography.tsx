@@ -7,7 +7,11 @@ export function Kicker({ children }: { children: ReactNode }) {
 
 /** ChapterHead: poster-scale section heading (Fraunces display). */
 export function ChapterHead({ children, id }: { children: ReactNode; id?: string }) {
-    return <h2 className="ui-chapter-head" id={id}>{children}</h2>;
+    return (
+        <h2 className="ui-chapter-head" id={id}>
+            {children}
+        </h2>
+    );
 }
 
 /** Readout: poster-scale primary figure (largest number on the page). */

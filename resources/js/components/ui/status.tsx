@@ -1,12 +1,24 @@
 import type { ReactNode } from 'react';
 
 /** StatusDot: 10px solid dot for status semantics. Never flooded fills. */
-export function StatusDot({ tone = 'muted', className }: { tone?: 'ok' | 'warn' | 'danger' | 'info' | 'muted'; className?: string }) {
+export function StatusDot({
+    tone = 'muted',
+    className,
+}: {
+    tone?: 'ok' | 'warn' | 'danger' | 'info' | 'muted';
+    className?: string;
+}) {
     return <span className={`status-dot status-${tone} ${className ?? ''}`} aria-hidden="true" />;
 }
 
 /** StatusEdge: 2px leading edge for status on interactive components. */
-export function StatusEdge({ tone = 'muted', className }: { tone?: 'ok' | 'warn' | 'danger' | 'info' | 'muted'; className?: string }) {
+export function StatusEdge({
+    tone = 'muted',
+    className,
+}: {
+    tone?: 'ok' | 'warn' | 'danger' | 'info' | 'muted';
+    className?: string;
+}) {
     return <span className={`status-edge status-edge-${tone} ${className ?? ''}`} aria-hidden="true" />;
 }
 
@@ -21,7 +33,15 @@ export function VerdictChip({ status, label }: { status: 'ok' | 'warn' | 'danger
 }
 
 /** ActionChip: square chip for filter tabs / actions, aria-pressed. */
-export function ActionChip({ children, pressed, onClick }: { children: ReactNode; pressed?: boolean; onClick?: () => void }) {
+export function ActionChip({
+    children,
+    pressed,
+    onClick,
+}: {
+    children: ReactNode;
+    pressed?: boolean;
+    onClick?: () => void;
+}) {
     return (
         <button
             type="button"

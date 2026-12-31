@@ -8,11 +8,7 @@ export function SkipLink({ className }: { className?: string } = {}) {
     const { url } = usePage<{ csrfToken?: string }>();
 
     return (
-        <Link
-            href="#main-content"
-            className={`skip-link ${className ?? ''}`}
-            tabIndex={-1}
-        >
+        <Link href="#main-content" className={`skip-link ${className ?? ''}`} tabIndex={-1}>
             {t('common.skipToContent')}
         </Link>
     );

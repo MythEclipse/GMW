@@ -11,7 +11,9 @@ export function LiveRegion({ children, polite = true }: { children: ReactNode; p
         ref.current.className = 'live-region';
     }, [polite]);
 
-    return <div ref={ref} className="live-region" aria-live={polite ? 'polite' : 'assertive'} aria-atomic="true">
-        {children}
-    </div>;
+    return (
+        <div ref={ref} className="live-region" aria-live={polite ? 'polite' : 'assertive'} aria-atomic="true">
+            {children}
+        </div>
+    );
 }

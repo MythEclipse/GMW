@@ -126,7 +126,17 @@ export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
                 aria-label={t('assistant.trigger')}
             >
                 <span className="visually-hidden">{t('assistant.trigger')}</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
                     <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2z" />
                     <path d="m9 12 2 2 4-4" />
                 </svg>
@@ -170,7 +180,17 @@ export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
                                 disabled={busy !== null || history.length === 0}
                                 aria-label={t('assistant.clearHistory')}
                             >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.25"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
                                     <polyline points="3 6 5 6 21 6" />
                                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                 </svg>
@@ -185,7 +205,17 @@ export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
                                 }}
                                 aria-label={t('assistant.close')}
                             >
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.25"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
                                     <path d="M18 6 6 18M6 6l12 12" />
                                 </svg>
                             </button>
@@ -208,14 +238,23 @@ export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
                         </div>
                         {busy && (
                             <div className="conduit-loading" role="status" aria-live="polite">
-                                {busy === 'send' ? t('assistant.loadingSend') : busy === 'history' ? t('assistant.loadingHistory') : t('assistant.loadingClear')}
+                                {busy === 'send'
+                                    ? t('assistant.loadingSend')
+                                    : busy === 'history'
+                                      ? t('assistant.loadingHistory')
+                                      : t('assistant.loadingClear')}
                             </div>
                         )}
                         {error && (
                             <div className="conduit-error" role="alert" aria-live="assertive">
                                 <p>{error}</p>
                                 {!historyLoadedRef.current && (
-                                    <button type="button" className="conduit-retry" onClick={() => void loadHistory()} disabled={busy !== null}>
+                                    <button
+                                        type="button"
+                                        className="conduit-retry"
+                                        onClick={() => void loadHistory()}
+                                        disabled={busy !== null}
+                                    >
                                         {t('assistant.retryHistory')}
                                     </button>
                                 )}
@@ -231,8 +270,22 @@ export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
                             aria-label={t('assistant.inputLabel')}
                             disabled={busy !== null}
                         />
-                        <button type="submit" disabled={busy !== null || !input.trim()} aria-label={t('assistant.send')}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <button
+                            type="submit"
+                            disabled={busy !== null || !input.trim()}
+                            aria-label={t('assistant.send')}
+                        >
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.25"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
                                 <line x1="22" y1="2" x2="11" y2="13" />
                                 <polygon points="22 2 15 22 11 13 22 2 22 2" />
                             </svg>

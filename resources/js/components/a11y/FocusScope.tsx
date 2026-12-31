@@ -22,7 +22,9 @@ export function FocusScope({ containerRef, restoreRef, active, onEscape, childre
         if (!container) return;
 
         // Trap: capture focus inside
-        const focusables = container.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        const focusables = container.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
         if (focusables.length) {
             (focusables[0] as HTMLElement).focus();
         }
@@ -35,7 +37,9 @@ export function FocusScope({ containerRef, restoreRef, active, onEscape, childre
                 onEscape();
             }
             if (event.key !== 'Tab') return;
-            const focusablesList = trapContainer.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+            const focusablesList = trapContainer.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            );
             if (!focusablesList.length) return;
             const first = focusablesList[0];
             const last = focusablesList[focusablesList.length - 1];
