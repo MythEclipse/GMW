@@ -10,7 +10,7 @@
             try {
                 if (localStorage.getItem('gmw-theme') === 'light') {
                     document.documentElement.dataset.theme = 'light';
-                    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f5f3f0');
+                    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#f5f3f0');
                 }
             } catch (_) {}
         </script>
