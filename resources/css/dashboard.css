@@ -208,6 +208,17 @@
     pointer-events: none;
 }
 
+.chart-bar-column:first-child .chart-x-label {
+    left: 0;
+    transform: none;
+}
+
+.chart-bar-column:last-child .chart-x-label {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
 .chart-no-data {
     position: absolute;
     inset: 0;
@@ -621,5 +632,29 @@ a.ranking-row:focus-visible .ranking-meter > span {
 
     .verdict-legend > div {
         gap: var(--n-space-sm);
+    }
+}
+
+/* 14 touch-sized day columns scroll inside the chart instead of squeezing below 44px. */
+@media (max-width: 767px), (pointer: coarse) {
+    .chart-plot {
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+    }
+
+    .chart-grid,
+    .chart-bars {
+        min-width: calc(14 * 44px + 13 * var(--n-space-xs));
+    }
+
+    .chart-grid {
+        bottom: 28px;
+    }
+
+    .chart-bars {
+        height: calc(100% - 28px);
+        grid-auto-columns: 44px;
     }
 }

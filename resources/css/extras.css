@@ -489,6 +489,21 @@
     font-style: italic;
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+    .msg-link,
+    .msg-embed-title,
+    .msg-attachment-image,
+    .msg-embed-video-link {
+        min-height: 44px;
+    }
+
+    .msg-link,
+    .msg-embed-title {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
 @media (hover: hover) {
     .msg-attachment-image:hover {
         border-color: var(--n-control);

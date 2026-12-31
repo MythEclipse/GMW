@@ -15,15 +15,23 @@ function documentTheme(): Theme {
     return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
+function syncThemeDocument() {
+    if (typeof document === 'undefined') return;
+    const theme = documentTheme();
+    const root = document.documentElement;
+    if (root.style.colorScheme !== theme) root.style.colorScheme = theme;
+
+    // Inertia's serverHead replaces <head> on every visit, restoring the
+    // server's dark theme-color meta. Re-apply the client's active theme.
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta && meta.content !== THEME_COLORS[theme]) meta.content = THEME_COLORS[theme];
+}
+
 /** Apply a theme to the document without waiting for React to render. */
 export function applyTheme(theme: Theme) {
     if (typeof document === 'undefined') return;
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = THEME_COLORS[theme];
+    document.documentElement.dataset.theme = theme;
+    syncThemeDocument();
 
     try {
         localStorage.setItem(THEME_KEY, theme);
@@ -43,10 +51,19 @@ export function useTheme() {
     const [theme, setThemeState] = useState<Theme>(documentTheme);
 
     useEffect(() => {
+        syncThemeDocument();
+        const observer = new MutationObserver(syncThemeDocument);
+        observer.observe(document.head, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['content', 'name'],
+        });
         const sync = () => setThemeState(documentTheme());
         window.addEventListener(THEME_EVENT, sync);
         window.addEventListener('storage', sync);
         return () => {
+            observer.disconnect();
             window.removeEventListener(THEME_EVENT, sync);
             window.removeEventListener('storage', sync);
         };

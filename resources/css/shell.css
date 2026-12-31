@@ -284,7 +284,7 @@
     border: 1px solid var(--n-line-strong);
     border-radius: var(--n-radius-xs);
     background: var(--n-plate);
-    color: var(--n-brand);
+    color: var(--n-avatar-0);
     font-size: var(--n-text-micro);
     font-weight: 700;
 }
@@ -406,9 +406,10 @@
     padding: var(--n-space-xl) var(--n-gutter) var(--n-space-xxl);
     border-top: 1px solid var(--n-line);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--n-space-lg);
+    gap: var(--n-space-md) var(--n-space-lg);
     color: var(--n-muted);
     font-size: var(--n-text-micro);
 }
@@ -417,10 +418,11 @@
     display: inline-flex;
     align-items: center;
     gap: var(--n-space-sm);
+    min-width: 0;
     font-family: var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .footer-brand-mark {
@@ -582,5 +584,11 @@
 
     .page-footer > span:last-child {
         display: none;
+    }
+
+    .footer-brand-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 }

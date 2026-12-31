@@ -406,6 +406,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <header className="topbar">
                     <div className="topbar-left">
                         <IconButton
+                            ref={menuTriggerRef}
                             className="menu-trigger"
                             icon={Menu}
                             iconSize={20}

@@ -293,7 +293,12 @@ export default function Dashboard({
                                     </span>
                                 ))}
                             </div>
-                            <div className="chart-plot">
+                            <div
+                                className="chart-plot"
+                                role="region"
+                                aria-label={t('dashboard.activityTitle')}
+                                tabIndex={0}
+                            >
                                 {days.length === 0 && (
                                     <div className="chart-no-data">{t('dashboard.activityEmpty')}</div>
                                 )}

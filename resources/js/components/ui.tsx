@@ -215,22 +215,18 @@ export function ButtonLink({
     );
 }
 
-export function IconButton({
-    label,
-    icon: Icon,
-    iconSize = 18,
-    tooltip,
-    className,
-    type = 'button',
-    ...rest
-}: {
-    label: string;
-    icon: LucideIcon;
-    iconSize?: 16 | 18 | 20;
-    tooltip?: string;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'children'>) {
+export const IconButton = forwardRef<
+    HTMLButtonElement,
+    {
+        label: string;
+        icon: LucideIcon;
+        iconSize?: 16 | 18 | 20;
+        tooltip?: string;
+    } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'children'>
+>(function IconButton({ label, icon: Icon, iconSize = 18, tooltip, className, type = 'button', ...rest }, ref) {
     return (
         <button
+            ref={ref}
             type={type}
             className={cx('icon-button', className)}
             aria-label={label}
@@ -240,7 +236,7 @@ export function IconButton({
             <Icon size={iconSize} aria-hidden="true" />
         </button>
     );
-}
+});
 
 export type TextInputProps = {
     id: string;

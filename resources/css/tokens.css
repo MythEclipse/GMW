@@ -169,6 +169,7 @@
 html {
     background: var(--n-canvas);
     scrollbar-gutter: stable;
+    overflow-x: clip;
 }
 
 body {
