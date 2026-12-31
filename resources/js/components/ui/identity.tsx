@@ -1,7 +1,5 @@
-import type { ReactNode } from 'react';
-
 /** PersonMark: two-letter initial tile, replaces RecordAvatar. Decorative. */
-export function PersonMark({ name, index }: { name: string; index?: number }) {
+export function PersonMark({ name }: { name: string; index?: number }) {
     const initials = name.slice(0, 2).toUpperCase();
     return (
         <div className="person-mark" aria-hidden="true" title={name}>

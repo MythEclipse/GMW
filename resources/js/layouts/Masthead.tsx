@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FolioMark } from '@/components/ui/identity';
 import { ThemeSwitch } from '@/components/ui/controls';
 import { LocaleForm } from '@/components/ui/controls';

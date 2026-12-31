@@ -1,5 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FocusScope } from '@/components/a11y/FocusScope';
 import { useI18n } from '@/lib/i18n/provider';
 
@@ -12,7 +11,6 @@ export interface ConduitProps {
 /** Wired to /api/v1/chatbot/* with the same payload contract as the previous Shell. */
 export function Conduit({ isOpen = false, onClose }: ConduitProps = {}) {
     const { t } = useI18n();
-    const { url } = usePage<{ csrfToken?: string }>();
     const triggerRef = useRef<HTMLButtonElement | null>(null);
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const [open, setOpen] = useState(isOpen);

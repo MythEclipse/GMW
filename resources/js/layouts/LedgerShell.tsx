@@ -1,11 +1,9 @@
-import { Link, usePage } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { Masthead } from '@/layouts/Masthead';
 import { MarginNav } from '@/layouts/MarginNav';
 import { SkipLink } from '@/components/a11y/SkipLink';
 import { Conduit } from '@/components/dialog/Conduit';
-import { activeNavItem, navItems } from '@/lib/navigation';
-import { useI18n } from '@/lib/i18n/provider';
 
 const mobileQuery = '(max-width: 767px)';
 
@@ -25,10 +23,8 @@ function getServerMobileSnapshot() {
 }
 
 export function LedgerShell({ children }: { children: ReactNode }) {
-    const { t } = useI18n();
     const { url } = usePage<{ csrfToken?: string }>();
     const routePath = url.split(/[?#]/)[0];
-    const active = activeNavItem(routePath);
     const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerMobileSnapshot);
 
     return (

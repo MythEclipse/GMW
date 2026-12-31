@@ -12,7 +12,7 @@ interface ChapterDrawerProps {
 
 /** Mobile chapter drawer inside the masthead. Escape closes + restores focus,
    Tab trap, inert when closed, body scroll lock. */
-export function ChapterDrawer({ isOpen, activePath, onClose }: ChapterDrawerProps) {
+export function ChapterDrawer({ isOpen, onClose }: ChapterDrawerProps) {
     const { t } = useI18n();
     const { url } = usePage<{ csrfToken?: string }>();
     const triggerRef = useRef<HTMLButtonElement | null>(null);

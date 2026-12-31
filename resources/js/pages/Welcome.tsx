@@ -1,8 +1,7 @@
 import { Link } from '@inertiajs/react';
-import { FolioMark } from '@/components/ui/identity';
 import { LocaleForm } from '@/components/ui/controls';
-import { Band, Rule, Hairline, Well } from '@/components/ui/surface';
-import { Folio, WireLabel, Kicker, ChapterHead } from '@/components/ui/typography';
+import { Band, Hairline, Well } from '@/components/ui/surface';
+import { WireLabel, Kicker, ChapterHead } from '@/components/ui/typography';
 import { StatusDot } from '@/components/ui/status';
 import { useI18n } from '@/lib/i18n/provider';
 
