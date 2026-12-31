@@ -10,7 +10,7 @@ export function BrandMark({ size = 40, className = '' }: { size?: number; classN
             aria-hidden="true"
             width={size}
             height={size}
-            className={`pixel-art brand-plate ${className}`.trim()}
+            className={`pixel-art ${className}`.trim()}
             decoding="async"
             draggable={false}
         />
@@ -25,7 +25,7 @@ export function AssistantSprite({ size = 28, className = '' }: { size?: number; 
             aria-hidden="true"
             width={size}
             height={size}
-            className={`pixel-art brand-plate ${className}`.trim()}
+            className={`pixel-art ${className}`.trim()}
             decoding="async"
             draggable={false}
         />
