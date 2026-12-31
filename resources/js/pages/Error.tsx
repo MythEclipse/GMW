@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { BrandMark } from '@/components/BrandMark';
+import { FolioMark } from '@/components/ui/identity';
 import { useI18n } from '@/lib/i18n/provider';
 
 export default function ErrorPage({ error }: { error?: { status?: number } }) {
@@ -11,7 +11,7 @@ export default function ErrorPage({ error }: { error?: { status?: number } }) {
         <div className="error-page">
             <Link href="/dashboard" className="error-brand">
                 <span className="error-brand-mark">
-                    <BrandMark size={32} />
+                    <FolioMark size={32} />
                 </span>
                 <strong>GMW</strong>
             </Link>
