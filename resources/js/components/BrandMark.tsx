@@ -1,3 +1,7 @@
+/**
+ * Pixel-art brand assets always sit on the fixed `plate` stage in both themes,
+ * so the dark-background sprites never melt into the light paper canvas.
+ */
 export function BrandMark({ size = 40, className = '' }: { size?: number; className?: string }) {
     return (
         <img
@@ -6,8 +10,9 @@ export function BrandMark({ size = 40, className = '' }: { size?: number; classN
             aria-hidden="true"
             width={size}
             height={size}
-            className={`pixel-art ${className}`.trim()}
+            className={`pixel-art brand-plate ${className}`.trim()}
             decoding="async"
+            draggable={false}
         />
     );
 }
@@ -20,8 +25,9 @@ export function AssistantSprite({ size = 28, className = '' }: { size?: number; 
             aria-hidden="true"
             width={size}
             height={size}
-            className={`pixel-art ${className}`.trim()}
+            className={`pixel-art brand-plate ${className}`.trim()}
             decoding="async"
+            draggable={false}
         />
     );
 }
