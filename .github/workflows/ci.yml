@@ -37,7 +37,7 @@ jobs:
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
-            DATABASE_URL: postgres://postgres:***@127.0.0.1:5432/gmw_test
+            DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/gmw_test
         steps:
             - name: Checkout
               uses: actions/checkout@v7

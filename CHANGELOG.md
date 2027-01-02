@@ -42,6 +42,10 @@
 
 ### Bug Fixes
 
+* **ci:** use the Postgres service password in `DATABASE_URL` so `cargo test` acquires the schema advisory lock
+
+### Bug Fixes
+
 * **moderation:** close embed detection gaps in the AI moderation pipeline:
   * reply-preview embeds (`details.reply.embeds`) now reach the prompt and their media is queued for vision analysis
   * history embed cues now include `fields`, `footer`, and `author` (fields truncated; cap stays at 3 embeds)
