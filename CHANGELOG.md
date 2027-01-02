@@ -28,6 +28,18 @@
 
 ## [Unreleased]
 
+### Features
+
+* **ci:** unify CI/CD around static musl builds and a multi-arch container image:
+  * `ci.yml` splits into parallel `rust` (fmt, clippy, tests against PostgreSQL) and `frontend` (typecheck, lint, build) gates
+  * `release.yml` is tag-driven: it validates `vX.Y.Z` against `Cargo.toml`/`Cargo.lock`, builds the frontend once, builds `x86_64`/`aarch64` musl binaries once each, attaches `gmw-linux-<arch>.tar.gz` to the GitHub Release, and publishes `ghcr.io/mytheclipse/gmw:<version>`/`:latest` from those prebuilt binaries
+  * `deploy.yml` builds the musl amd64 payload as an artifact and lets the VPS pull it from GitHub instead of receiving an `scp` upload
+* **docker:** add a single-stage `alpine:3.21` `Dockerfile` that packages the prebuilt musl binary with assets, a non-root user, and a `/up` healthcheck
+
+### Build System
+
+* **deps:** switch Serenity to `rustls_backend` so static musl builds no longer require an OpenSSL toolchain
+
 ### Bug Fixes
 
 * **moderation:** close embed detection gaps in the AI moderation pipeline:
